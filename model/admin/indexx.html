@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de registro propietarios</h1>
+        <form id="registroofrom" enctype="multipart/form-data">
+            <label for="cedula">Cedula:</label>
+            <input type="text" id="cedula" name="cedula" required>
+
+            <label for="nombres">Nombres Completo:</label>
+            <input type="text" id="nombres" name="nombres" required>
+
+            <label for="cedula">Cedula:</label>
+            <input type="text" id="cedula" name="cedula" required>
+
+            <label for="direccion">Direccion:</label>
+            <input type="text" id="direccion" name="direccion" required>
+
+            <label for="cedula">Cedula:</label>
+            <input type="text" id="cedula" name="cedula" required>
+
+            <label for="celular">Celular:</label>
+            <input type="text" id="celular" name="ceular" required>
+
+            <label for="imagen">Subir Imagen (Solo JPG, maximo 200 KB):</label>
+            <input type="file" id="imagen" name="imagen" accept=".jpg" required>
+            <div class="error-message" id="errorImagen"></div>
+
+            <input type="submit" value="Guardar">  
+        </form>
+    </div>
+    
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    const form = document.getElementById('registroform');
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const formData = new FormData();
+        formData.append('cedula', document.getElementById('cedula').value);
+        formData.append('nombres', document.getElementById('nombres').value);
+        formData.append('direccion', documento.getElementById('direccion').value);
+        formData.append('celular', document.getElementById('celular').value);
+        formData.append('imagen', document.getElementById('imagen').files[0]);
+
+        try {
+            const response = await fetch('guardar.php', {
+                method: 'POST',
+                body: formData,
+            });
+
+            const result = await response.json();
+
+            if (result.massage) {
+                alert(result.message);
+                limpiarFormulario();
+            }else if (result.error) {
+                alert(result.error);
+            }
+            
+        }catch (error) {
+            console.error('Error:', error);
+            alert('error al conectar con el servidor');
+
+        }
+            function limpiarFormulario(){
+                document.getElementById('cedula').value = '';
+                document.getElementById('nombres').value = '';
+                document.getElementById('direccion').value = '';
+                document.getElementById('celular').value = '';
+                document.getElementById('imagen').value = '';
+            } 
+
+    });
+</script>
+</body>
+</html>
